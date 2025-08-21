@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Detail</title>
+</head>
+<body>
+  <h2 id="foodTitle"></h2>
+  <p id="foodLocation"></p>
+  <p id="foodExpiry"></p>
+  <p id="foodNotes"></p>
+
+  <form id="reserveForm" action="https://formspree.io/f/manbgbqa" method="POST">
+    <input type="hidden" name="title" id="formTitle">
+    <input type="hidden" name="location" id="formLocation">
+    <input type="hidden" name="expiry" id="formExpiry">
+    <input type="hidden" name="notes" id="formNotes">
+    <button type="submit">Confirm & Send</button>
+  </form>
+
+  <script>
+    const food = JSON.parse(localStorage.getItem("reservedFood"));
+    if (food) {
+      document.getElementById("foodTitle").textContent = food.title;
+      document.getElementById("foodLocation").textContent = "Location: " + food.location;
+      document.getElementById("foodExpiry").textContent = "Expires: " + food.expiryTime;
+      document.getElementById("foodNotes").textContent = "Notes: " + (food.notes || "None");
+
+      // fill form
+      document.getElementById("formTitle").value = food.title;
+      document.getElementById("formLocation").value = food.location;
+      document.getElementById("formExpiry").value = food.expiryTime;
+      document.getElementById("formNotes").value = food.notes || "";
+    }
+  </script>
+</body>
+</html>
